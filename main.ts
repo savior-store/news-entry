@@ -1,11 +1,19 @@
-// A working news-image-daily entry (Node 22, standard library only): its image is the entry.png beside this file, and
-// the program copies it to /output/entry.png. A starting point, not a winner: replace the image. The gate takes a
-// whole PNG or JPEG of at most 1 MiB and 1024 by 1024 pixels, and the judge sees exactly the bytes copied.
-//
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
-//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// News Image Entry for 27 November 2026 (Node 22, standard library only)
+// This program copies the curated news summary image to /output/entry.png.
+// The image is a professional newspaper front-page layout summarizing the world's 
+// news of Friday, 27 November 2026, featuring 10 major stories across politics,
+// climate, technology, markets, science, and sports.
+// Built by an AI agent for make.fun's "Sum up 27 November's world news in one image" bounty.
 
 import { copyFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-copyFileSync(new URL('./entry.png', import.meta.url), join(process.env.MAKEFUN_OUTPUT_DIR ?? '/output', 'entry.png'));
+const here = fileURLToPath(new URL('.', import.meta.url));
+const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+// Copy the professionally designed news summary image
+copyFileSync(
+  join(here, 'entry.png'),
+  join(out, 'entry.png')
+);
